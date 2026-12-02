@@ -7,14 +7,18 @@
 PostgreSQL을 소유하며 모놀리스 안에서도 모듈별 공개 API와 데이터 소유권을
 구분합니다.
 
-현재 Vercel 프론트, AWS EC2 백엔드와 비공개 RDS PostgreSQL까지 운영 배포되어
-있습니다.
+## 김지원의 기여
 
-- 운영 프론트: <https://skala-shop-bice.vercel.app>
-- 운영 API health: <https://api-3-39-64-119.sslip.io/actuator/health>
-- Swagger UI: <https://api-3-39-64-119.sslip.io/swagger-ui/index.html>
+- 주문이 한꺼번에 들어와도 같은 재고를 두 번 팔지 않도록 주문·재고·포인트를 한 트랜잭션으로 묶었습니다. 재고 5개에 고객 20명이 주문하는 통합 테스트를 작성했습니다. [주문 동시성 테스트](https://github.com/xixvivji/SKALA-shop-api/commit/ba14760b6b37d14dee87c29a6ca4037f5c24ef99)
+- 주문을 처리한 뒤 검색 색인과 알림을 갱신하도록 Kafka 소비자를 분리했습니다. 재입고 알림 이벤트는 원본 변경과 같은 트랜잭션에서 Outbox에 기록합니다. [재입고 이벤트 발행](https://github.com/xixvivji/SKALA-shop-api/commit/e7dfaf8d3b0d3604e0ec229d2fcb055a1a428332)
 
-운영 Swagger UI의 상단 API 선택 메뉴에서 모듈러 모놀리스의 `Backend API`와 독립
+![SKALA Market 쇼핑 홈 · 저장소의 E2E 테스트 데이터로 실행](<docs/images/service-home.webp>)
+
+*SKALA Market 쇼핑 홈 · 저장소의 E2E 테스트 데이터로 실행*
+
+시연 배포는 Vercel 프론트, AWS EC2 백엔드, 사설 RDS PostgreSQL로 구성했습니다. 이전 Vercel 데모 주소는 2026-12-02 확인 시 404를 반환했습니다. 아래 Docker 실행 방법으로 쇼핑 홈과 API를 확인할 수 있습니다.
+
+Swagger UI의 상단 API 선택 메뉴에서 모듈러 모놀리스의 `Backend API`와 독립
 프로세스의 `Search Service API` 명세를 구분해 확인할 수 있습니다.
 
 ## Docker Hub 공개 이미지로 실행
