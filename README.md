@@ -16,12 +16,31 @@ PostgreSQL을 소유하며 모놀리스 안에서도 모듈별 공개 API와 데
 
 *SKALA Market 쇼핑 홈 · 저장소의 E2E 테스트 데이터로 실행*
 
-시연 배포는 Vercel 프론트, AWS EC2 백엔드, 사설 RDS PostgreSQL로 구성했습니다. 이전 Vercel 데모 주소는 2026-12-02 확인 시 404를 반환했습니다. 아래 Docker 실행 방법으로 쇼핑 홈과 API를 확인할 수 있습니다.
+[쇼핑 화면 실행](#shop-home) · [API·Swagger 실행](#api-demo)
+
+시연 환경은 Vercel 프론트, AWS EC2 백엔드, 사설 RDS PostgreSQL로 구성했습니다. 이전 Vercel 주소는 2026-12-02 확인 시 404를 반환했습니다.
+
+<a id="shop-home"></a>
+
+### 쇼핑 화면 실행
+
+저장소를 내려받은 뒤 루트에서 다음 두 명령을 순서대로 실행합니다. Docker Compose v2와 Python 3가 필요합니다.
+
+```bash
+docker compose -f compose.demo.yml up -d --wait
+python3 -m http.server 3000 --bind 127.0.0.1 --directory frontend
+```
+
+[쇼핑 홈](http://localhost:3000)을 열면 브라우저가 로컬 백엔드(8080번 포트)에 연결됩니다. 첫 실행 시 상품 목록은 비어 있습니다. 예시 상품을 채우려면 [데모 데이터 설정](deploy/README.md#공개-docker-데모)을 따르세요.
+
+<a id="api-demo"></a>
+
+## Docker Hub 공개 이미지로 실행
+
+이 명령은 백엔드 API와 PostgreSQL을 시작합니다.
 
 Swagger UI의 상단 API 선택 메뉴에서 모듈러 모놀리스의 `Backend API`와 독립
 프로세스의 `Search Service API` 명세를 구분해 확인할 수 있습니다.
-
-## Docker Hub 공개 이미지로 실행
 
 소스를 빌드하지 않고 Docker Hub의 공개 이미지
 [`xixii/skala-shop-api:demo`](https://hub.docker.com/r/xixii/skala-shop-api)와
